@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow - Admin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">TF</span>
+      <span class="brand-name">TaskFlow</span>
+      <span class="sync-dot" aria-hidden="true"></span>
+    </div>
+    <nav class="nav">
+      <a class="nav-link" href="/">Tasks</a>
+      <a class="nav-link" href="/#search">Search</a>
+      <a class="nav-link active" href="/admin">Admin</a>
+    </nav>
+    <div class="account">
+      <% if (user) { %>
+        <span class="account-name"><%= user.name %></span>
+        <span class="badge"><%= user.role %></span>
+      <% } else { %>
+        <a class="nav-link" href="/login">Sign in</a>
+      <% } %>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <h1>Team administration</h1>
+        <p class="muted">Manage members and review usage for this workspace.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>At a glance</h2>
+      </div>
+      <div class="stats" id="admin-stats">
+        <p class="muted">Loading metrics...</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Members</h2>
+        <button class="button ghost" id="refresh-users" type="button">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="admin-users">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Plan</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="muted" colspan="5">Loading members...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

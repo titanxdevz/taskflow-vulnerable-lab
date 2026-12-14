@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - JWT_SECRET=tf_jwt_signing_key_2021
+      - STRIPE_SECRET=sk_live_taskflow_example_not_a_real_key
+      - DATABASE_URL=postgres://taskflow:tf_pg_9c4f2a@db.taskflow.internal:5432/taskflow
+    privileged: true
+    volumes:
+      - .:/app
+    command: npm start

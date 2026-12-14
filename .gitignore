@@ -1,0 +1,7 @@
+node_modules/
+taskflow.db
+public/uploads/*
+!public/uploads/.gitkeep
+npm-debug.log
+.DS_Store
+coverage/

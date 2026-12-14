@@ -1,0 +1,27 @@
+{
+  "name": "taskflow",
+  "version": "1.4.2",
+  "private": true,
+  "description": "TaskFlow - lightweight team task manager",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "seed": "node db/seed.js"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "ejs": "^3.1.6",
+    "express": "^4.17.1",
+    "jsonwebtoken": "8.3.0",
+    "lodash": "4.17.15",
+    "multer": "^1.4.4",
+    "node-fetch": "^2.6.1",
+    "sqlite3": "^5.1.7",
+    "uuid": "^8.3.2"
+  }
+}

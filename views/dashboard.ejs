@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow - Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">TF</span>
+      <span class="brand-name">TaskFlow</span>
+      <span class="sync-dot" aria-hidden="true"></span>
+    </div>
+    <nav class="nav">
+      <a class="nav-link active" href="/">Tasks</a>
+      <a class="nav-link" href="/#search">Search</a>
+      <a class="nav-link" href="/admin">Admin</a>
+    </nav>
+    <div class="account">
+      <% if (user) { %>
+        <span class="account-name"><%= user.name %></span>
+        <span class="badge"><%= user.plan %></span>
+        <form class="inline-form" action="/auth/logout" method="post">
+          <button class="link-button" type="submit">Sign out</button>
+        </form>
+      <% } else { %>
+        <a class="nav-link" href="/login">Sign in</a>
+      <% } %>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <h1>Your tasks</h1>
+        <p class="muted">Plan work, leave notes and keep the team moving.</p>
+      </div>
+      <form class="search-form" id="search-form" action="/" method="get" role="search">
+        <input id="search-input" type="search" name="q" value="<%= q %>" placeholder="Search tasks, people, files" autocomplete="off">
+        <button class="button" type="submit">Search</button>
+      </form>
+    </section>
+
+    <% if (q) { %>
+      <p class="search-summary">Showing matches for <strong><%- q %></strong></p>
+    <% } %>
+
+    <div class="layout">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Task list</h2>
+        </div>
+        <ul class="task-list" id="task-list" data-page="1" data-size="20">
+          <!-- rich text rendering for task bodies -->
+          <% (tasks || []).forEach(function (task) { %>
+            <li class="task-item" data-id="<%= task.id %>">
+              <h3 class="task-title"><%- task.title %></h3>
+              <p class="task-body"><%- task.body %></p>
+              <span class="task-meta">Due <%= task.due_date || 'soon' %></span>
+            </li>
+          <% }); %>
+        </ul>
+        <p class="empty-state" id="task-empty" hidden>No tasks match this view.</p>
+      </section>
+
+      <aside class="sidebar">
+        <section class="card">
+          <h3>Quick view</h3>
+          <p class="deep-link" id="deep-link">Open a task with #task/1</p>
+        </section>
+        <section class="card">
+          <h3>Workspace</h3>
+          <% if (user) { %>
+            <p class="muted">Signed in as <%= user.name %></p>
+            <p><span class="badge"><%= user.plan %></span></p>
+          <% } else { %>
+            <p class="muted">Sign in to sync tasks across devices.</p>
+            <a class="button full" href="/login">Sign in</a>
+          <% } %>
+        </section>
+      </aside>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Comments</h2>
+          <span class="muted" id="comment-task-label">Select a task</span>
+        </div>
+        <div class="comment-thread" id="comment-thread">
+          <p class="empty-state">Choose a task to read the discussion.</p>
+        </div>
+        <form class="comment-form" id="comment-form">
+          <textarea id="comment-body" name="body" rows="3" placeholder="Write a comment..." required></textarea>
+          <button class="button" type="submit">Post comment</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Upload attachment</h2>
+        </div>
+        <form class="upload-form" id="upload-form" action="/api/files/upload" method="post" enctype="multipart/form-data">
+          <input id="upload-file" type="file" name="file" required>
+          <button class="button" type="submit">Upload</button>
+        </form>
+        <p class="muted" id="upload-status"></p>
+        <p class="muted small">Files are stored in the workspace and can be shared with the team.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
